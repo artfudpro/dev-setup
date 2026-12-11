@@ -1,0 +1,38 @@
+# This is an example .gitconfig. Copy it to ~/.gitconfig (the setup
+# scripts do this for you if you don't already have one) and edit the
+# [user] section with your own name and email before using it.
+#
+# The setup scripts will NOT overwrite an existing ~/.gitconfig.
+# If you already have one, merge the settings below by hand.
+
+[user]
+	# TODO: replace these placeholders with your real name and email.
+	name = Your Name
+	email = you@example.com
+
+[init]
+	defaultBranch = main
+
+[core]
+	editor = code --wait
+	autocrlf = input
+
+[pull]
+	rebase = false
+
+[push]
+	default = simple
+	autoSetupRemote = true
+
+[alias]
+	st = status --short --branch
+	co = checkout
+	br = branch
+	ci = commit
+	lg = log --oneline --graph --decorate --all
+	df = diff
+	unstage = reset HEAD --
+	last = log -1 --stat
+
+[color]
+	ui = auto

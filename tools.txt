@@ -1,0 +1,33 @@
+# dev-setup — shared tool list
+#
+# This is the single source of truth for the toolset installed by
+# setup-macos.sh, setup-linux.sh and setup-windows.ps1. Edit this file
+# to add or remove a tool; the scripts read it at run time.
+#
+# Format (one tool per line, fields separated by "|"):
+#   name | brew_package | apt_package | winget_id | check_command | notes
+#
+# - brew_package: prefix with "cask:" for a Homebrew cask (GUI app).
+# - apt_package:  "-" means the tool is not installed via apt on Linux
+#                 (the Linux script prints a note and skips it).
+# - winget_id:    "-" means the tool is not installed via winget on
+#                 Windows (the Windows script prints a note and skips it).
+# - check_command: the command used to test whether the tool is already
+#                 installed (differs from the name on some platforms,
+#                 e.g. fd is "fdfind" and bat is "batcat" on Debian/Ubuntu).
+#
+git|git|git|Git.Git|git|Version control
+node|node|nodejs|OpenJS.NodeJS.LTS|node|JavaScript runtime (LTS; Linux uses the NodeSource repo)
+python3|python@3.12|python3|Python.Python.3.12|python3|Python 3
+docker|cask:docker|docker.io|Docker.DockerDesktop|docker|Containers (Docker Desktop on macOS/Windows)
+vscode|cask:visual-studio-code|code|Microsoft.VisualStudioCode|code|Visual Studio Code editor
+gh|gh|gh|GitHub.cli|gh|GitHub CLI
+jq|jq|jq|jqlang.jq|jq|JSON processor
+curl|curl|curl|cURL.cURL|curl|HTTP client
+wget|wget|wget|GNU.Wget|wget|File downloader
+ripgrep|ripgrep|ripgrep|BurntSushi.ripgrep.MSVC|rg|Fast text search (rg)
+fd|fd|fd-find|sharkdp.fd|fd|Fast file finder (fdfind on Debian/Ubuntu)
+bat|bat|bat|sharkdp.bat|bat|cat with syntax highlighting (batcat on Debian/Ubuntu)
+htop|htop|htop|-|htop|Interactive process viewer
+tree|tree|tree|-|tree|Directory tree listing
+make|make|build-essential|GnuWin32.Make|make|Build tools (build-essential on Linux)

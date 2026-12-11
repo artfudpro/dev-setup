@@ -1,0 +1,12 @@
+# Local overrides and generated files — never commit these.
+*.local
+.local/
+*.bak
+*.orig
+*~
+.DS_Store
+Thumbs.db
+*.log
+.env
+.env.*
+!.env.example
